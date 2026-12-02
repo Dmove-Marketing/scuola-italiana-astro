@@ -1,0 +1,7 @@
+---
+import NewsList from '../../../components/NewsList.astro';
+import { posts, PAGE_SIZE } from '../../../data/news';
+const pages = Math.ceil(posts.length / PAGE_SIZE);
+---
+
+<NewsList items={posts.slice(0, PAGE_SIZE)} page={1} pages={pages} />

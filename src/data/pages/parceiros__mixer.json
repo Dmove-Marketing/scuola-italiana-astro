@@ -1,0 +1,17 @@
+{
+  "url": "/parceiros/mixer/",
+  "title": "Mixer - Scuola Italiana Pizzaioli",
+  "description": "",
+  "ogImage": "",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Parceiros",
+      "href": "/parceiros/"
+    }
+  ],
+  "html": "<div class=\"col\"><div class=\"col\"><h1><b>Mixer</b></h1></div></div><div class=\"col grid cols-2\"><div class=\"col\"><img width=\"1024\" height=\"403\" src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-totale-1024x403.webp\" alt=\"\" title=\"totale\" loading=\"lazy\"></div><div class=\"col\"><p>DESDE 1992 CRIANDO A MELHOR TECNOLOGIA PARA MASSAS</p><p>A MIXER é uma empresa autônoma do Grupo POLIN, fundada com o objetivo de se especializar na produção de amassadeiras para os setores artesanal e industrial, atendendo à fabricação de pães, pizzas, biscoitos, produtos de confeitaria e massas doces (fermentadas ou não).</p><p>A empresa conquistou e consolidou uma posição de liderança tanto no mercado italiano quanto no internacional, oferecendo a mais ampla linha de amassadeiras profissionais e industriais. Isso permite a produção de qualquer tipo de massa, inclusive por meio de sistemas automáticos sob medida capazes de satisfazer a qualquer necessidade.</p><a class=\"btn\" target=\"_blank\" href=\"https://www.mixerit.com/\" rel=\"noopener noreferrer\">Vai para o site</a></div></div>"
+}

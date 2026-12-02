@@ -1,0 +1,17 @@
+{
+  "url": "/a-escola/contacto/",
+  "title": "Contato - Scuola Italiana Pizzaioli",
+  "description": "",
+  "ogImage": "",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "A escola",
+      "href": "/a-escola/"
+    }
+  ],
+  "html": "<div class=\"col\"><div class=\"col\"><div class=\"col\"><p>Para entrar em contato com a <strong>Sede Nacional da Escola Italiana de Pizzaioli</strong>, basta preencher o formulário abaixo sem qualquer compromisso. Lembramos que você sempre pode entrar em contato com a Escola por e-mail <a href=\"mailto:info@scuolaitalianapizzaioli.com.br\"><strong>info@scuolaitalianapizzaioli.com.br</strong></a> ou pelo seguinte número de telefone <strong><a href=\"tel:+39+55 41 9104-8955\">+55 41 9104-8955</a></strong>. </p></div></div></div><div class=\"col\"><div class=\"col\"><div class=\"col grid cols-3\"><div class=\"col\"><h3><b>Solicite informações</b></h3><form class=\"site-form\"><div class=\"col grid cols-3\"><div class=\"col\"><p><select name=\"estado\"><option value=\"\">Estado</option><option value=\"AC\">AC</option><option value=\"AL\">AL</option><option value=\"AP\">AP</option><option value=\"AM\">AM</option><option value=\"BA\">BA</option><option value=\"CE\">CE</option><option value=\"DF\">DF</option><option value=\"ES\">ES</option><option value=\"GO\">GO</option><option value=\"MA\">MA</option><option value=\"MT\">MT</option><option value=\"MS\">MS</option><option value=\"MG\">MG</option><option value=\"PA\">PA</option><option value=\"PB\">PB</option><option value=\"PR\">PR</option><option value=\"PE\">PE</option><option value=\"PI\">PI</option><option value=\"RJ\">RJ</option><option value=\"RN\">RN</option><option value=\"RS\">RS</option><option value=\"RO\">RO</option><option value=\"RR\">RR</option><option value=\"SC\">SC</option><option value=\"SP\">SP</option><option value=\"SE\">SE</option><option value=\"TO\">TO</option></select></p></div></div></form></div></div></div></div>"
+}

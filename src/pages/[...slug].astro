@@ -1,0 +1,44 @@
+---
+// Páginas institucionais convertidas do WordPress (src/data/pages/*.json).
+// Listagens com template próprio (equipe, instrutores, parceiros) ficam de fora desta rota.
+import Site from '../layouts/Site.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+
+interface PageData {
+  url: string;
+  title: string;
+  description: string;
+  ogImage: string;
+  breadcrumb: { label: string; href: string }[];
+  html: string;
+}
+
+export function getStaticPaths() {
+  const DEDICATED = new Set(['/a-escola/pessoal/', '/a-escola/instrutores/', '/parceiros/']);
+  const files = import.meta.glob<PageData>('../data/pages/*.json', { eager: true, import: 'default' });
+  return Object.values(files)
+    .filter((p) => !DEDICATED.has(p.url))
+    .map((p) => ({ params: { slug: p.url.replace(/^\/|\/$/g, '') }, props: { page: p } }));
+}
+
+const { page } = Astro.props as { page: PageData };
+const current = page.title.replace(/\s*[-–]\s*Scuola Italiana Pizzaioli\s*$/i, '');
+// o breadcrumb do WP "A escola" aponta para uma página-índice que não é replicada: vira texto
+const crumbs = [
+  ...page.breadcrumb.map((c) => ({ label: c.label, href: ['/a-escola/', '/localizacoes/'].includes(c.href) ? undefined : c.href })),
+  { label: current },
+];
+
+let html = page.html;
+// formulário de contato: endpoint configurável em config.json > forms.contato
+html = html.replace(/<form class="site-form"/g, '<form class="site-form" data-site-form="contato"');
+// o original aponta o telefone para tel:+39+55... (erro do WP); usa o número correto
+html = html.replace(/tel:\+39\+55 41 9104-8955/g, 'tel:+5541991048955');
+const hasForm = html.includes('data-site-form');
+---
+
+<Site title={page.title} description={page.description} ogImage={page.ogImage || undefined}>
+  <Breadcrumb items={crumbs} />
+  <article class="content page" set:html={html} />
+  {hasForm && <script>import '../scripts/site-forms';</script>}
+</Site>

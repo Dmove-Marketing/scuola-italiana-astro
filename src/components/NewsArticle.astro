@@ -1,0 +1,37 @@
+---
+import Site from '../layouts/Site.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import { dateLabel, type NewsPost } from '../data/news';
+
+interface Props {
+  post: NewsPost;
+}
+const { post } = Astro.props;
+const date = dateLabel(post);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: post.title,
+  datePublished: post.published || undefined,
+  image: post.image ? new URL(post.image, Astro.site).href : undefined,
+  author: { '@type': 'Organization', name: 'Scuola Italiana Pizzaioli' },
+};
+---
+
+<Site title={post.metaTitle} description={post.description || post.excerpt} ogImage={post.image || undefined} jsonLd={jsonLd}>
+  <header class="page-hero" style={post.image ? `background-image:url('${post.image}')` : undefined}>
+    <div class="in">
+      <h1>{post.title}</h1>
+      <p class="meta">{date} · <a href="/category/sem-categoria/">Notícias</a></p>
+    </div>
+  </header>
+  <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Notícias', href: '/category/sem-categoria/' }, { label: post.title }]} />
+  <article class="content post" set:html={post.html} />
+</Site>
+
+<style>
+  .page-hero h1 { font-size: 52px; max-width: 1000px; }
+  .meta a { color: #fff !important; text-decoration: underline; }
+  @media (max-width: 900px) { .page-hero h1 { font-size: 32px; } }
+</style>

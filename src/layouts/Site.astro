@@ -1,0 +1,33 @@
+---
+// Layout do site institucional: Base (SEO/tracking) + Header + Footer.
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  noIndex?: boolean;
+  /** Header transparente sobre o hero (Home) */
+  overlay?: boolean;
+  /** Botão flutuante do WhatsApp (páginas de curso) */
+  whatsapp?: boolean;
+  jsonLd?: Record<string, any>;
+}
+const { title, description, ogImage, canonical, noIndex, overlay = false, whatsapp = false, jsonLd } = Astro.props;
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<Base title={title} description={description} ogImage={ogImage} canonical={canonicalUrl} noIndex={noIndex} theme="light" jsonLd={jsonLd} hideWhatsApp>
+  <Header overlay={overlay} />
+  <main class="main-content">
+    <slot />
+  </main>
+  <Footer />
+  {whatsapp && <WhatsAppButton />}
+  <slot name="scripts" slot="scripts" />
+</Base>

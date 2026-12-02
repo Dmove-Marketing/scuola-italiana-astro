@@ -1,0 +1,15 @@
+---
+import NewsList from '../../../../components/NewsList.astro';
+import { posts, PAGE_SIZE } from '../../../../data/news';
+
+export function getStaticPaths() {
+  const pages = Math.ceil(posts.length / PAGE_SIZE);
+  return Array.from({ length: Math.max(pages - 1, 0) }, (_, i) => i + 2).map((n) => ({
+    params: { page: String(n) },
+    props: { items: posts.slice((n - 1) * PAGE_SIZE, n * PAGE_SIZE), page: n, pages },
+  }));
+}
+const { items, page, pages } = Astro.props;
+---
+
+<NewsList items={items} page={page} pages={pages} />

@@ -1,0 +1,17 @@
+{
+  "url": "/parceiros/cuppone/",
+  "title": "Cuppone - Scuola Italiana Pizzaioli",
+  "description": "",
+  "ogImage": "",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Parceiros",
+      "href": "/parceiros/"
+    }
+  ],
+  "html": "<div class=\"col\"><div class=\"col\"><h1>Cuppone</h1></div></div><div class=\"col grid cols-2\"><div class=\"col\"><img width=\"1024\" height=\"576\" src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Combinata-Pizzaform-Giotto.00_00_55_00-1024x576.webp\" alt=\"\" title=\"Combinata Pizzaform + Giotto.00_00_55_00\" loading=\"lazy\"><img width=\"1024\" height=\"683\" src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-DMC_5222-1024x683.webp\" alt=\"\" title=\"DMC_5222\" loading=\"lazy\"></div><div class=\"col\"><p>A Cuppone S.R.L. foi fundada em 1963 pelos irmãos Lorenzo, Luigi e Paolo Cuppone, especializando-se desde o início na produção de fornos elétricos, fornos a gás e equipamentos para pizzaiolos. No início dos anos 90, os filhos dos sócios fundadores (Federico, Marcello e Alessandro) ingressaram na empresa e continuam à frente da gestão, consolidando a Cuppone como uma das maiores referências do setor em todo o mundo.</p><p>Para garantir um padrão de excelência, a família Cuppone optou por desenvolver internamente todas as etapas do processo produtivo: desde o projeto, corte e usinagem de chapas metálicas, até a montagem de componentes elétricos, mecânicos e a finalização do equipamento.</p><p>A parceria com a Scuola Italiana Pizzaioli nasce do propósito comum de apoiar novos empreendedores do universo da pizza a oferecer um serviço de altíssima qualidade e profissionalismo ao cliente final.</p><p>Qualidade e profissionalismo têm como base o estudo, a pesquisa e a troca de experiências. Por isso, acreditamos firmemente que uma formação adequada garante o <i>know-how</i> indispensável para alcançar a máxima satisfação dos clientes.</p><p>O desenvolvimento de massas artesanais com matérias-primas de primeira linha, combinado ao assamento em equipamentos de alta tecnologia, valoriza não apenas o produto final, mas também o talento do próprio pizzaiolo.</p><a class=\"btn\" target=\"_blank\" href=\"https://www.cuppone.com/\" rel=\"noopener noreferrer\">Vai para o site</a></div></div>"
+}

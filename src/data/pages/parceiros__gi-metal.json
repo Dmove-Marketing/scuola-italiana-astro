@@ -1,0 +1,17 @@
+{
+  "url": "/parceiros/gi-metal/",
+  "title": "Gi.Metal - Scuola Italiana Pizzaioli",
+  "description": "",
+  "ogImage": "",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Parceiros",
+      "href": "/parceiros/"
+    }
+  ],
+  "html": "<div class=\"col\"><div class=\"col\"><h1>Gi.Metal</h1></div></div><div class=\"col grid cols-2\"><div class=\"col\"><img width=\"1024\" height=\"683\" src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-DSCF5046-1024x683.webp\" alt=\"\" title=\"DSCF5046\" loading=\"lazy\"><img width=\"1024\" height=\"683\" src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Ph_Linea-Evoluzione-1024x683.webp\" alt=\"\" title=\"Ph_Linea Evoluzione\" loading=\"lazy\"></div><div class=\"col\"><p>A Gi.Metal é a principal fabricante mundial de equipamentos profissionais para pizzarias e restaurantes: pás de pizza e ferramentas para preparo, serviço e <i>delivery</i>.</p><p>Sua história começou em 1986 em uma pequena oficina até se tornar a referência que é hoje: um parque industrial de mais de 8.000 m² que atende a mais de 3.000 distribuidores em todo o mundo.</p><p>Há mais de três décadas, a Gi.Metal investe em pesquisa e novas tecnologias que, somadas à escuta ativa de seus clientes, resultam em uma ampla linha de produtos projetados para atender às mais diversas necessidades e facilitar a rotina dos pizzaiolos e profissionais em todas as etapas do trabalho.</p><p>A Gi.Metal sempre foi uma grande parceira e incentivadora da Scuola Italiana Pizzaioli.</p><p>A empresa acredita e apoia fortemente aqueles que se dedicam genuinamente a promover a pizza de qualidade pelo mundo. Todas as unidades da Scuola Italiana Pizzaioli são equipadas com ferramentas Gi.Metal para capacitar os pizzaiolos do futuro.</p><a class=\"btn\" target=\"_blank\" href=\"https://gimetal.it\" rel=\"noopener noreferrer\">Vai para o site</a></div></div>"
+}

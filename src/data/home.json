@@ -1,0 +1,157 @@
+{
+  "heroVideo": "/wp/2024/02/video_loop.mp4",
+  "heroPoster": "",
+  "parallaxBg": [
+    "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-maxresdefault.webp",
+    "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-maxresdefault.webp",
+    "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-31-_DSC5904.webp"
+  ],
+  "banners": [
+    {
+      "href": "https://www.gioiellalatticini.it/",
+      "img": "/wp/2024/10/GIF-Gioiella-970x90-un-logo.gif",
+      "alt": ""
+    },
+    {
+      "href": "https://www.le5stagioni.it/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-banner_sip_l5s.webp",
+      "alt": ""
+    },
+    {
+      "href": "https://molecolaitalia.it/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Molecola-Banner-Scuola-italiana-pizzaioli.webp",
+      "alt": ""
+    },
+    {
+      "href": "https://coppiniarteolearia.com/collections",
+      "img": "/wp/2024/09/coppini-banner.gif",
+      "alt": ""
+    },
+    {
+      "href": "https://www.demetrafood.it/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-DemetraBanner_970x90_V2-2025.webp",
+      "alt": ""
+    },
+    {
+      "href": "https://www.afinox.com/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Banner-Afinox-1.webp",
+      "alt": ""
+    },
+    {
+      "href": "https://www.cuppone.com/",
+      "img": "/wp/2024/01/Banner_970x90_dinamico.gif",
+      "alt": ""
+    },
+    {
+      "href": "https://www.polin.it/artigianale/it/product/mixer/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Mixer_banner_12_23-1.webp",
+      "alt": ""
+    },
+    {
+      "href": "https://www.sanbernardo.it/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-900x90-1x.webp",
+      "alt": ""
+    },
+    {
+      "href": "https://www.woodyfire.it/",
+      "img": "/wp/2025/02/WoodyBrikettsPizza_GIF.gif",
+      "alt": ""
+    }
+  ],
+  "cards": [
+    {
+      "href": "/cursos/curso-pizzaiolo-profissional/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Fotos-Scuola-Italiana-Pizzaioli-Maio-2022-Cook-Filmes-10-600x450.webp"
+    },
+    {
+      "href": "/cursos/especializacao-pala-pinsa-teglia-focaccia-padellino/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-DSC_4811-600x450.webp"
+    },
+    {
+      "href": "/cursos/alta-formazione/",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-imgi_54_31-_DSC5904-600x450.webp"
+    }
+  ],
+  "partners": [
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-01-le_5_stagioni-300x161.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-logo_afinox-300x53.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Logo_Marana-2025-Red-300x209.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-logo-sfondo-bianco-e1704711152292-300x230.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-LogocoLORI-300x166.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-DEMETRA-MARCHIO-2025-RGB-300x165.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-WIBERG-Logo-RGB-300x55.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Gi.Metal_-300x151.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Logo-verde_S.Bernardo-NEW-1-pdf-300x86.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-logo_Mixer_PANTONE295C-3-1-ai-e1699978501973-300x73.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-logo-sirman-4-ai-e1699978531601-300x125.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Logo-Orogel-FoodService_RGB-300x161.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-DEMETRA-MARCHIO-2025-RGB-300x165.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Logo-COPPINI_ARTE_OLEARIA-300x300.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-FLORIAN-LOGO-FEELING-WOOD.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-METRO_Logo_new.webp",
+      "alt": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Molecola-logo-blue-300x145.webp",
+      "alt": ""
+    }
+  ],
+  "iso": [
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Logo-certificato-300x90.webp",
+      "alt": "",
+      "href": ""
+    },
+    {
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-SGS_CP_SC_food.webp",
+      "alt": "",
+      "href": ""
+    }
+  ]
+}

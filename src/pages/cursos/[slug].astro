@@ -1,0 +1,34 @@
+---
+import Site from '../../layouts/Site.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { courses, type Course } from '../../data/courses';
+import '../../styles/course.css';
+
+export function getStaticPaths() {
+  return courses.map((c) => ({ params: { slug: c.url.replace(/^\/cursos\/|\/$/g, '') }, props: { course: c } }));
+}
+
+const { course } = Astro.props as { course: Course };
+
+// formulário "Reserve sua vaga": destino em config.json > forms.curso-inscricao
+// (o campo oculto "curso" identifica o curso, como no WordPress)
+let html = course.html.replace(
+  /<form class="site-form"([^>]*)>/,
+  `<form class="site-form" data-site-form="curso-inscricao"$1><input type="hidden" name="curso" value="${course.name.replace(/"/g, '&quot;')}" />`,
+);
+---
+
+<Site title={course.title} description={course.description} ogImage={course.ogImage || undefined} whatsapp>
+  <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Nossos cursos', href: '/cursos/' }, { label: course.name }]} />
+  <div class="course-page" set:html={html} />
+  <script>import '../../scripts/site-forms';</script>
+</Site>
+
+<style is:global>
+  .course-page { padding-bottom: 20px; }
+  .course-page h1 { font-size: 60px; }
+  .course-page .sip-course-main p { margin-bottom: 1.2em; }
+  .course-page .sip-course-main ul { padding-left: 1.3em; margin-bottom: 1.2em; }
+  .course-page .sip-form-card form label { display: block; }
+  @media (max-width: 900px) { .course-page h1 { font-size: 40px; } }
+</style>

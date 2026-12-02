@@ -1,0 +1,33 @@
+/* FontAwesome 4.7 (subset de glifos usados no site). Fonte self-hosted. */
+@font-face {
+  font-family: 'FontAwesome';
+  src: url('/fonts/fontawesome-webfont.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+.fa {
+  display: inline-block;
+  font: normal normal normal 14px/1 FontAwesome;
+  font-size: inherit;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+.fa-book:before { content: '\f02d'; }
+.fa-desktop:before { content: '\f108'; }
+.fa-dot-circle-o:before { content: '\f192'; }
+.fa-graduation-cap:before { content: '\f19d'; }
+.fa-bar-chart:before { content: '\f080'; }
+.fa-user-circle-o:before { content: '\f2be'; }
+.fa-connectdevelop:before { content: '\f20e'; }
+.fa-exchange:before { content: '\f0ec'; }
+.fa-life-ring:before { content: '\f1cd'; }
+.fa-diamond:before { content: '\f219'; }
+.fa-map-marker:before { content: '\f041'; }
+.fa-paper-plane:before { content: '\f1d8'; }
+.fa-phone:before { content: '\f095'; }
+.fa-facebook:before { content: '\f09a'; }
+.fa-linkedin:before { content: '\f0e1'; }
+.fa-youtube-play:before { content: '\f16a'; }
+.fa-instagram:before { content: '\f16d'; }
+.fa-angle-right:before { content: '\f105'; }

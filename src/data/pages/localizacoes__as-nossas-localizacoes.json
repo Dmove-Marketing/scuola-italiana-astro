@@ -1,0 +1,17 @@
+{
+  "url": "/localizacoes/as-nossas-localizacoes/",
+  "title": "Nossas unidades - Scuola Italiana Pizzaioli",
+  "description": "",
+  "ogImage": "",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Localizações",
+      "href": "/localizacoes/"
+    }
+  ],
+  "html": "<div class=\"col\"><div class=\"col\"><h2>Nossas unidades no Brasil</h2><div class=\"col\"><strong>Local Minas Gerais</strong><p>R. Araraquara, 159 - Vila Paris</p><strong>Local Rio Grande do Sul</strong><p>Av. dos Estados, 1423 - Centro</p><strong>Local Paraná</strong><p>Alameda Arpo, 1507 - Cruzeiro</p><strong>Local Bahia</strong><p>R. Srg. Astrolábio, 188 - Pituba</p><strong>Local São Paulo</strong><p>R. Dentista Barreto, 313 - Vila Carrão</p><strong>Local Santa Catarina</strong><p>R. Merluza, 100 - Santa Luzia</p></div><div class=\"sip-sedes-br\"><ul><li><strong>Curitiba/PR</strong><br>\nAlameda Arpo, 1507 – Cruzeiro</li><li><strong>São Paulo/SP</strong><br>\nR. Dentista Barreto, 313 – Vila Carrão</li><li><strong>Campo Bom/RS</strong><br>\nAv. dos Estados, 1423 – Centro</li><li><strong>Tijucas/SC</strong><br>\nR. Merluza, 100 – Santa Luzia</li><li><strong>Belo Horizonte/MG</strong><br>\nR. Araraquara, 159 – Vila Paris</li><li><strong>Salvador/BA</strong><br>\nR. Srg. Astrolábio, 188 – Pituba</li></ul></div></div></div>"
+}

@@ -1,0 +1,70 @@
+---
+import Site from '../layouts/Site.astro';
+import Breadcrumb from './Breadcrumb.astro';
+import { dateLabel, type NewsPost } from '../data/news';
+
+interface Props {
+  items: NewsPost[];
+  page: number;
+  pages: number;
+}
+const { items, page, pages } = Astro.props;
+const href = (n: number) => (n === 1 ? '/category/sem-categoria/' : `/category/sem-categoria/page/${n}/`);
+---
+
+<Site
+  title={page === 1 ? 'Notícias - Scuola Italiana Pizzaioli' : `Notícias - Página ${page} - Scuola Italiana Pizzaioli`}
+  description="Notícias e novidades da Scuola Italiana Pizzaioli."
+>
+  <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Notícias' }]} />
+  <section class="list wrap">
+    <div class="inner">
+      <h1>Notícias</h1>
+      <div class="grid">
+        {
+          items.map((p) => (
+            <article class="card">
+              <a href={p.url} class="thumb" tabindex="-1" aria-hidden="true">
+                {p.image && <img src={p.image} alt="" loading="lazy" />}
+              </a>
+              <p class="cat"><a href="/category/sem-categoria/">Notícias</a></p>
+              <h2><a href={p.url}>{p.title}</a></h2>
+              <p class="exc">{p.excerpt}</p>
+              <p class="by">Scuola Italiana Pizzaioli · {dateLabel(p)}</p>
+            </article>
+          ))
+        }
+      </div>
+      {
+        pages > 1 && (
+          <nav class="pager" aria-label="Paginação">
+            {Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
+              n === page ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}</a>,
+            )}
+          </nav>
+        )
+      }
+    </div>
+  </section>
+</Site>
+
+<style>
+  .list { padding-bottom: 80px; }
+  h1 { font-size: 60px; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 36px; }
+  .thumb { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #eee; border-radius: 6px; margin-bottom: 16px; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .card:hover .thumb img { transform: scale(1.04); }
+  .cat { font-size: 12px; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .cat a { color: var(--color-primary); }
+  h2 { font-size: 24px; line-height: 1.2; margin-bottom: 10px; }
+  h2 a { color: #000; }
+  h2 a:hover { color: var(--color-primary); }
+  .exc { font-size: 15px; color: #555; margin-bottom: 10px; }
+  .by { font-size: 13px; color: #888; }
+  .pager { display: flex; gap: 10px; justify-content: center; margin-top: 56px; }
+  .pager a, .pager span { min-width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid #ddd; font-weight: 600; }
+  .pager span { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 40px; } }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>

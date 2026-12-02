@@ -1,0 +1,432 @@
+{
+  "staff": [
+    {
+      "group": "equipe",
+      "name": "Tiziano De Filippis",
+      "role": "Diretor técnico",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Tiziano-De-Filippis-683x1024.webp"
+    },
+    {
+      "group": "equipe",
+      "name": "Enrico Bonardo",
+      "role": "Diretor de Vendas e Marketing",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Enrico-Bonardo-1-683x1024.webp"
+    },
+    {
+      "group": "equipe",
+      "name": "Luca Gaccione",
+      "role": "Diretor de Educação",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Luca-Gaccione-683x1024.webp"
+    },
+    {
+      "group": "equipe",
+      "name": "Paolo Priore",
+      "role": "Diretor de Relações Externas",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Paolo-Priore-683x1024.webp"
+    },
+    {
+      "group": "equipe",
+      "name": "Graziano Bertuzzo",
+      "role": "Chefe da área técnica",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Graziano-Bertuzzo-683x1024.webp"
+    },
+    {
+      "group": "equipe",
+      "name": "Cristina Mandolin",
+      "role": "Secretariado Geral",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Cristina-Mandolin-683x1024.webp"
+    },
+    {
+      "group": "equipe",
+      "name": "Giorgia Zanelli",
+      "role": "Diretor administrativo",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Giorgia-Zanelli-683x1024.webp"
+    }
+  ],
+  "instructors": [
+    {
+      "group": "instrutores",
+      "name": "Pedro Pernambuco",
+      "role": "BRASILE",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Pedro-Pernambuco-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Ricardo Gonzaga",
+      "role": "BRASILE",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-ricardo_gonzaga-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Tommaso Ragghianti",
+      "role": "ITALIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Tommaso-Ragghianti-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Roger Alvarado",
+      "role": "COSTA RICA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Roger_Alvarado-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Riccardo Scaioli",
+      "role": "ITALIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Riccardo_Scaioli-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Matías Iacono",
+      "role": "ARGENTINA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Matias_Iacono-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Manuel Rodrigo",
+      "role": "SPAGNA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Manuel_Rodrigo-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Luca Ardizzone",
+      "role": "GRECIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Luca_Ardizzone-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Kelsey Lezema",
+      "role": "USA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Kelsey_-Lezema-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Joel García",
+      "role": "MESSICO",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Joel_Garcia-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Jesus Marquina",
+      "role": "SPAGNA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Jesus_Marquina-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Gustavo Marquina",
+      "role": "SPAGNA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Gustavo_Marquina-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Francesco Sardisco",
+      "role": "FRANCIA",
+      "img": ""
+    },
+    {
+      "group": "instrutores",
+      "name": "Erika Biancucci",
+      "role": "ITALIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Erika_Biancucci-768x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Tiziano De Filippis",
+      "role": "Diretor técnico",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Tiziano-De-Filippis-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Luca Gaccione",
+      "role": "Diretor de Educação",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Luca-Gaccione-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Paolo Priore",
+      "role": "Diretor de Relações Externas",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Paolo-Priore-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Graziano Bertuzzo",
+      "role": "Chefe da área técnica",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Graziano-Bertuzzo-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Radostin Kiryazov",
+      "role": "BULGARIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Radostin-Kiryazov-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Giuseppe Conte",
+      "role": "ITALIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Pino-Conte-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Michael Procaccini",
+      "role": "USA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Michael-Procaccini-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Massimo Quondamatteo",
+      "role": "SPAGNA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Massimo-Quondamatteo-2-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Mario Tacconi",
+      "role": "BRASILE",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Mario-Tacconi-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Diego Davila",
+      "role": "ARGENTINA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Diego-Davila-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "David Alejandro Morales Roja",
+      "role": "MESSICO",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-David-Alejandro-Morales-Roja-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Daniel R. Czuba",
+      "role": "USA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Daniel-R.-Czuba-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Bartosz Mazur",
+      "role": "POLONIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Bartosz-Mazur-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Angello Bertini",
+      "role": "PERÙ",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Angello-Bertini-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Domenico Vassallo",
+      "role": "ITALIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Domenico-Vassallo-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Anatoli Kolev",
+      "role": "BULGARIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Anatoli-Kolev-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Federico De Silvestri",
+      "role": "ITALIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Federico-De-Silvestri-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Vasileios Tsiogkas",
+      "role": "GRECIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Vasileios-Tsiogkas-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Valerio Commazzetto",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Valerio-Commazzetto-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Nicolas Frigerio Fernandez",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Nicolas-Frigerio-Fernandez-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Massimo Fakin",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Massimo-Fakin-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Artem Mitrofanov",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Artem-Mitrofanov-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Giuseppe Lucia",
+      "role": "LECCE",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Giuseppe-Lucia-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Mario Signorile",
+      "role": "TURATE CO",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Mario-Signorile-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Salvatore Salviani",
+      "role": "PARMA PR",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Salvatore-Salviani-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Alessio Paciotti",
+      "role": "PERUGIA PG",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Alessio-Paciotti-1-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Sandro Batzella",
+      "role": "VIAREGGIO",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Sandro-Batzella-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Giuseppe Ferraro",
+      "role": "Follonica",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Pino-Ferraro-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Roberto De Santis",
+      "role": "GENOVA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Roberto-De-Santis-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Fabio Sebastiani",
+      "role": "PADOVA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Fabio-Sebastiani-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Alessandro Gatti",
+      "role": "MASSA CARRARA",
+      "img": ""
+    },
+    {
+      "group": "instrutores",
+      "name": "Rosa Casulli",
+      "role": "PUTIGNANO",
+      "img": ""
+    },
+    {
+      "group": "instrutores",
+      "name": "Paolo Abbiati",
+      "role": "ALESSANDRIA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Paolo-Abbiati-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Emanuele Sciortino",
+      "role": "PATERNÒ",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Emanuele-Sciortino-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Michele Croccia",
+      "role": "Cava de' Tirreni",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Michele-Croccia-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Adolfo Rastelli",
+      "role": "MARTINSICURO",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Adolfo-Rastelli-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Alessandro Civettini",
+      "role": "TRENTO",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Alessandro-Civettini-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Giuseppe D’Angelo",
+      "role": "Bagheria",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Giuseppe-D_Angelo-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Giorgio Sabbatini",
+      "role": "MILANO",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Giorgio-Sabbatini-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Angelo Silvestrini",
+      "role": "CAORLE",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Angelo-Silvestrini-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Riccardo La Rosa",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Riccardo-La-Rosa-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Paolo Rossini",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Paolo-Rossini-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Luigi Timoncini",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Luigi-Timoncini-1-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Giorgio Marras",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Giorgio-Marras-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Stefano Cossignani",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Stefano-Cossignani-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Federica Mignacca",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Federica-Mignacca-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Emanuele Scherma",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Emanuele-Scherma-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Gino Jaskula Toniolo",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Gino-Jaskula-Toniolo-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Petra Antolini",
+      "role": "",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Petra-Antolini-683x1024.webp"
+    },
+    {
+      "group": "instrutores",
+      "name": "Filippo Marini",
+      "role": "NORMA",
+      "img": "https://media.dmove.com.br/clients/scuola-italiana/photos/sip-filippo_marini-683x1024.webp"
+    }
+  ]
+}

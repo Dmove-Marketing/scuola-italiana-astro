@@ -1,0 +1,136 @@
+---
+import { nav, languages, type NavItem } from '../data/site';
+
+interface Props {
+  /** Header transparente sobre o hero (Home), com logo e menu brancos */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const pathname = Astro.url.pathname;
+
+const current = languages[0];
+---
+
+<header class={`site-header${overlay ? ' is-overlay' : ''}`} id="site-header">
+  <div class="top">
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a class="logo" href="/" aria-label="Scuola Italiana Pizzaioli — página inicial">
+      <img class="logo-dark" src="/images/logo-scuola-italiana-pizzaioli-colore.svg" alt="Scuola Italiana Pizzaioli" width="265" height="85" />
+      <img class="logo-light" src="/images/logo-scuola-italiana-pizzaioli-bianco.svg" alt="Scuola Italiana Pizzaioli" width="265" height="85" />
+    </a>
+  </div>
+
+  <nav class="main-nav" aria-label="Menu principal">
+    <ul>
+      {
+        nav.map((item) => (
+          <li class:list={[item.children && 'has-sub']}>
+            {item.href ? <a href={item.href} aria-current={pathname === item.href ? 'page' : undefined}>{item.label}{item.children && <i class="caret" />}</a> : <span>{item.label}<i class="caret" /></span>}
+            {item.children && (
+              <ul class="sub">
+                {item.children.map((c) => (
+                  <li>
+                    {c.href ? <a href={c.href}>{c.label}</a> : <span>{c.label}</span>}
+                    {c.children && (
+                      <ul class="sub">
+                        {c.children.map((cc) => (
+                          <li>
+                            <a href={cc.href}>{cc.label}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+      <li class="newsletter-btn"><a href="/#newsletter">Newsletter</a></li>
+      <li class="lang has-sub">
+        <span aria-label="Idioma"><img src={current.flag} alt={current.label} width="16" height="12" /><i class="caret" /></span>
+        <ul class="sub">
+          {
+            languages.slice(1).map((l) => (
+              <li>
+                <a href={l.href} hreflang={l.code} rel="alternate">
+                  <img src={l.flag} alt="" width="16" height="12" /> {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      {
+        nav.map((item) => (
+          <li>
+            {item.href ? <a href={item.href}>{item.label}</a> : <span class="group">{item.label}</span>}
+            {item.children && (
+              <ul>
+                {item.children.map((c) => (
+                  <li>
+                    {c.href ? <a href={c.href}>{c.label}</a> : <span class="group">{c.label}</span>}
+                    {c.children && (
+                      <ul>
+                        {c.children.map((cc) => (
+                          <li>
+                            <a href={cc.href}>{cc.label}</a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+      <li><a href="/#newsletter">Newsletter</a></li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('is-open') ?? false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+
+  // Header compacto e fixo ao rolar (como no site original).
+  // Um espaçador mantém a altura original, para a página não "pular".
+  if (header) {
+    const spacer = document.createElement('div');
+    spacer.className = 'header-spacer';
+    header.after(spacer);
+    const isOverlay = header.classList.contains('is-overlay');
+    let stuck = false;
+    const update = () => {
+      const should = window.scrollY > 160;
+      if (should === stuck) return;
+      stuck = should;
+      if (should) {
+        spacer.style.height = isOverlay ? '0px' : header.offsetHeight + 'px';
+        header.classList.add('is-stuck');
+        header.classList.remove('is-overlay');
+      } else {
+        header.classList.remove('is-stuck');
+        if (isOverlay) header.classList.add('is-overlay');
+        spacer.style.height = '0px';
+      }
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  }
+</script>

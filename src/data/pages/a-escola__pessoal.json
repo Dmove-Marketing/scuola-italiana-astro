@@ -1,0 +1,17 @@
+{
+  "url": "/a-escola/pessoal/",
+  "title": "Equipe - Scuola Italiana Pizzaioli",
+  "description": "",
+  "ogImage": "",
+  "breadcrumb": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "A escola",
+      "href": "/a-escola/"
+    }
+  ],
+  "html": "<div class=\"col\"><div class=\"col\"><div class=\"col grid cols-3\"><div class=\"col\"><h2>Nossa equipe</h2></div></div><div class=\"col\"><div class=\"col\"><h4>Filtrar</h4><a href=\"#\">All</a><a href=\"#\">Pessoal</a><img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Tiziano-De-Filippis-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Tiziano-De-Filippis_fun-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><h3><a href=\"/instrutores/tiziano-de-filippis/\">Tiziano De Filippis</a></h3>Diretor técnico <img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Enrico-Bonardo-1-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Enrico-Bonardo_fun-1-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><h3><a href=\"/pessoal/enrico-bonardo/\">Enrico Bonardo</a></h3>Diretor de Vendas e Marketing <img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Luca-Gaccione-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Luca-Gaccione_fun-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><h3><a href=\"/instrutores/luca-gaccione/\">Luca Gaccione</a></h3>Diretor de Educação <img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Paolo-Priore-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Paolo-Priore_fun-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><h3><a href=\"/instrutores/paolo-priore/\">Paolo Priore</a></h3>Diretor de Relações Externas <img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Graziano-Bertuzzo-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Graziano-Bertuzzo_fun-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><h3><a href=\"/instrutores/graziano-bertuzzo/\">Graziano Bertuzzo</a></h3>Chefe da área técnica <img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Cristina-Mandolin-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Cristina-Mandolin_fun-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><h3><a href=\"/pessoal/cristina-mandolin/\">Cristina Mandolin</a></h3>Secretariado Geral <img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Giorgia-Zanelli-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><img src=\"https://media.dmove.com.br/clients/scuola-italiana/photos/sip-Giorgia-Zanelli_fun-683x1024.webp\" alt=\"\" height=\"2560\" width=\"1707\" loading=\"lazy\"><h3><a href=\"/pessoal/giorgia-zanelli/\">Giorgia Zanelli</a></h3>Diretor administrativo\n\t\t \n\t\n\t</div></div></div></div>"
+}

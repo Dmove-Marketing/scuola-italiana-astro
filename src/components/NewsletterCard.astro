@@ -1,0 +1,54 @@
+---
+// Cartão vermelho de newsletter (Home). Formulário "newsletter" em config.json > forms.
+---
+
+<div class="newsletter-card" id="newsletter">
+  <h3>Assine a Newsletter</h3>
+  <p class="lead">Não perca as informações sobre os próximos cursos, os descontos e todas as novidades da Scuola Italiana Pizzaioli</p>
+  <form data-site-form="newsletter" novalidate>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+    <div class="row2">
+      <input type="text" name="nome" placeholder="Nome" aria-label="Nome" required autocomplete="given-name" />
+      <input type="text" name="sobrenome" placeholder="Sobrenome" aria-label="Sobrenome" required autocomplete="family-name" />
+    </div>
+    <input type="email" name="email" placeholder="Seu e-mail" aria-label="Seu e-mail" required autocomplete="email" />
+    <label class="check"><input type="checkbox" name="privacy" required /> Li e aceito a <a href="https://www.iubenda.com/privacy-policy/26402879" target="_blank" rel="noopener noreferrer">Política de Privacidade</a></label>
+    <label class="check"><input type="checkbox" name="consenso_marketing" /> Aceito receber comunicações de carácter comercial</label>
+    <button type="submit" class="btn is-light">Assinar</button>
+  </form>
+</div>
+
+<script>
+  import '../scripts/site-forms';
+</script>
+
+<style>
+  .newsletter-card {
+    background: #dd4f4f;
+    color: #fff;
+    border-radius: 40px;
+    padding: 44px 40px 40px;
+  }
+  .newsletter-card h3 { color: #fff; font-size: 30px; margin-bottom: 12px; }
+  .lead { color: #fff; font-size: 14px; line-height: 1.5; margin-bottom: 20px; opacity: 0.95; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  input[type='text'], input[type='email'] {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 14px;
+    margin-bottom: 14px;
+    border-radius: 0;
+  }
+  input::placeholder { color: rgba(255, 255, 255, 0.85); }
+  .check { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; margin-bottom: 8px; line-height: 1.4; }
+  .check a { color: #fff; text-decoration: underline; }
+  .check input { margin-top: 3px; accent-color: #fff; }
+  .hp { position: absolute; left: -9999px; }
+  .btn { margin-top: 12px; }
+  :global(.form-status) { margin-top: 12px; font-size: 14px; }
+  @media (max-width: 600px) { .row2 { grid-template-columns: 1fr; gap: 0; } .newsletter-card { padding: 32px 24px; } }
+</style>

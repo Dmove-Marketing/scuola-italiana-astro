@@ -1,0 +1,97 @@
+---
+import Site from '../../layouts/Site.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { courses, nextTurma, turmasOf, fmtDate } from '../../data/courses';
+
+const items = courses
+  .map((c) => {
+    const turmas = turmasOf(c);
+    const next = nextTurma(c);
+    return {
+      url: c.url,
+      name: c.name,
+      img: c.html.match(/<img[^>]*src="([^"]+)"/)?.[1] ?? '',
+      next: next ? fmtDate(next.start) : '',
+      cities: [...new Set(turmas.map((t) => t.city))].join('|'),
+      starts: turmas.map((t) => t.start.toISOString().slice(0, 10)).join('|'),
+    };
+  })
+  // com data futura primeiro (mais próxima), depois os sem data
+  .sort((a, b) => (a.next ? 0 : 1) - (b.next ? 0 : 1));
+---
+
+<Site title="Nossos cursos - Scuola Italiana Pizzaioli" description="Cursos de formação profissional para pizzaiolos: Curso Pizzaiolo Profissional, especializações, experiências e Alta Formazione.">
+  <Breadcrumb items={[{ label: 'Início', href: '/' }, { label: 'Nossos cursos' }]} />
+  <section class="wrap list">
+    <div class="inner">
+      <h1>Nossos cursos</h1>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="cards" id="cards">
+        {
+          items.map((c) => (
+            <article class="card" data-url={c.url} data-cities={c.cities} data-starts={c.starts}>
+              <a href={c.url} class="card-img">{c.img && <img src={c.img} alt={c.name} loading="lazy" />}</a>
+              <div class="card-body">
+                {c.next && <p class="date">Próxima data: {c.next}</p>}
+                <h2>{c.name}</h2>
+                <a class="btn" href={c.url}>Detalhes e datas</a>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <p class="empty" id="empty" hidden>Nenhum curso encontrado para a sua seleção. <a href="/cursos/">Ver todos os cursos</a></p>
+    </div>
+  </section>
+</Site>
+
+<script>
+  // Filtro vindo da Home: /cursos/?local=...&tipo=...&periodo=...
+  const q = new URLSearchParams(location.search);
+  const local = q.get('local') || '';
+  const tipo = q.get('tipo') || '';
+  const periodo = q.get('periodo') || '';
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const inPeriod = (starts: string[]) => {
+    if (!periodo) return true;
+    return starts.some((s) => {
+      const d = new Date(s + 'T00:00:00');
+      if (d < today) return false;
+      if (/^\d+$/.test(periodo)) return +d <= +today + Number(periodo) * 864e5;
+      return s.startsWith(periodo);
+    });
+  };
+
+  let shown = 0;
+  const cards = document.querySelectorAll<HTMLElement>('#cards .card');
+  cards.forEach((card) => {
+    const ok =
+      (!tipo || card.dataset.url === tipo) &&
+      (!local || (card.dataset.cities || '').split('|').includes(local)) &&
+      inPeriod((card.dataset.starts || '').split('|').filter(Boolean));
+    card.hidden = !ok;
+    if (ok) shown++;
+  });
+  const filtered = local || tipo || periodo;
+  document.getElementById('empty')!.hidden = shown > 0;
+  const count = document.getElementById('count');
+  if (count) count.textContent = filtered ? `Exibindo ${shown} de ${cards.length} cursos` : '';
+</script>
+
+<style>
+  .list { padding-bottom: 90px; }
+  h1 { font-size: 60px; margin-bottom: 12px; }
+  .count { color: #666; margin-bottom: 28px; min-height: 1.4em; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .card { background: #fff; border-radius: 28px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); overflow: hidden; display: flex; flex-direction: column; }
+  .card[hidden] { display: none; }
+  .card-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card-body { padding: 18px 24px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .date { font-size: 13px; color: #888; margin-bottom: 14px; }
+  h2 { font-size: 21px; line-height: 1.25; margin-bottom: 22px; flex: 1; }
+  .empty { margin-top: 24px; }
+  @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 40px; } }
+  @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+</style>

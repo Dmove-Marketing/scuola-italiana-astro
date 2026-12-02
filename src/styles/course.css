@@ -1,0 +1,31 @@
+/* Estilos das páginas de curso (extraídos do tema WordPress: classes sip-*) */
+.sip-course-hero { max-width: 1100px; margin: 0px auto; padding: 26px 20px 0px; }
+.sip-course-hero.has-img { display: grid; grid-template-columns: 1fr 44%; gap: 40px; align-items: center; }
+.sip-course-hero h1 { margin: 0px 0px 6px; line-height: 1.1; }
+.sip-course-hero .sip-loc { color: var(--color-primary); font-weight: 700; margin: 0px 0px 14px; }
+.sip-course-hero .sip-intro { font-size: 1.12em; opacity: 0.9; }
+.sip-hero-img img { width: 100%; border-radius: 16px; display: block; box-shadow: rgba(0, 0, 0, 0.15) 0px 12px 34px; }
+.sip-course-highlights-wrap { max-width: 1100px; margin: 26px auto 0px; padding: 0px 20px; }
+.sip-course-highlights { display: flex; gap: 16px; flex-wrap: wrap; }
+.sip-course-highlights > div { flex: 1 1 0%; min-width: 170px; background: rgb(247, 247, 247); border-radius: 12px; padding: 18px 20px; text-align: center; }
+.sip-course-highlights .num { font-size: 24px; font-weight: 800; color: var(--color-primary); line-height: 1.1; }
+.sip-course-highlights .lbl { text-transform: uppercase; font-size: 11px; letter-spacing: 1px; color: rgb(136, 136, 136); margin: 2px 0px 6px; }
+.sip-course-highlights p { margin: 0px; font-size: 0.92em; }
+.sip-course-grid { max-width: 1100px; margin: 26px auto 55px; padding: 0px 20px; display: grid; grid-template-columns: 1fr 360px; gap: 46px; align-items: start; }
+.sip-course-main h3 { margin-top: 1.5em; }
+.sip-course-aside { position: sticky; top: 110px; }
+.sip-form-card { background: rgb(17, 17, 17); color: rgb(255, 255, 255); border-radius: 16px; padding: 26px 26px 10px; box-shadow: rgba(0, 0, 0, 0.16) 0px 12px 34px; }
+.sip-form-card h3 { color: rgb(255, 255, 255); margin: 0px 0px 6px; }
+.sip-form-card > p { opacity: 0.85; font-size: 0.95em; margin: 0px 0px 14px; }
+.sip-form-card input, .sip-form-card select, .sip-form-card textarea { width: 100%; box-sizing: border-box; background: rgb(255, 255, 255); color: rgb(17, 17, 17); border: 0px; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+.sip-form-card .wpcf7-submit { background: var(--color-primary); color: rgb(255, 255, 255); font-weight: 700; cursor: pointer; }
+.sip-turmas { list-style: none; padding: 0px; margin: 0px; }
+.sip-turmas li { padding: 12px 16px; margin-bottom: 8px; background: rgb(247, 247, 247); border-radius: 10px; border-left: 4px solid var(--color-primary); font-weight: 600; }
+.sip-two-col { display: flex; gap: 30px; flex-wrap: wrap; }
+.sip-two-col > div { flex: 1 1 0%; min-width: 240px; }
+@media (max-width: 900px){.sip-course-grid { grid-template-columns: 1fr; gap: 24px; }
+.sip-course-aside { position: static; order: -1; }}
+@media (max-width: 900px) {
+  .sip-course-hero.has-img { grid-template-columns: 1fr; gap: 24px; }
+  .sip-course-hero.has-img .sip-hero-img { order: -1; }
+}

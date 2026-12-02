@@ -1,0 +1,52 @@
+---
+import Site from '../layouts/Site.astro';
+import Breadcrumb from './Breadcrumb.astro';
+
+interface Person {
+  name: string;
+  role: string;
+  img: string;
+}
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  people: Person[];
+  /** cargo em caixa alta (país, nos instrutores) */
+  upperRole?: boolean;
+}
+const { title, heading, description, people, upperRole = false } = Astro.props;
+---
+
+<Site title={title} description={description}>
+  <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'A escola' }, { label: heading }]} />
+  <section class="wrap people">
+    <div class="inner">
+      <h1>{heading}</h1>
+      <ul class="grid">
+        {
+          people.map((p) => (
+            <li>
+              <div class="photo">{p.img && <img src={p.img} alt={p.name} width="683" height="1024" loading="lazy" />}</div>
+              <h2>{p.name}</h2>
+              {p.role && <p class:list={['role', upperRole && 'upper']}>{p.role}</p>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Site>
+
+<style>
+  .people { padding-bottom: 90px; }
+  h1 { font-size: 60px; margin-bottom: 40px; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 28px; }
+  .photo { aspect-ratio: 2 / 3; background: #eee; overflow: hidden; border-radius: 6px; margin-bottom: 14px; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  h2 { font-size: 20px; line-height: 1.2; margin-bottom: 4px; }
+  .role { font-size: 14px; color: #555; margin: 0; }
+  .role.upper { text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; color: var(--color-primary); font-weight: 700; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } h1 { font-size: 40px; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; } }
+</style>

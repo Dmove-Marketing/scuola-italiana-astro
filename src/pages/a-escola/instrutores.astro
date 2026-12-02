@@ -1,0 +1,12 @@
+---
+import PeopleGrid from '../../components/PeopleGrid.astro';
+import people from '../../data/people.json';
+---
+
+<PeopleGrid
+  title="Instrutores - Scuola Italiana Pizzaioli"
+  heading="Instrutores"
+  description="Instrutores altamente qualificados com formação certificada pela Scuola Italiana Pizzaioli."
+  people={people.instructors}
+  upperRole
+/>

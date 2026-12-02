@@ -1,0 +1,49 @@
+---
+import Site from '../../layouts/Site.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import partners from '../../data/partners.json';
+
+// agrupa mantendo a ordem do site original
+const groups: { label: string; items: typeof partners }[] = [];
+for (const p of partners) {
+  let g = groups.find((x) => x.label === p.group);
+  if (!g) groups.push((g = { label: p.group, items: [] }));
+  g.items.push(p);
+}
+---
+
+<Site title="Parceiros - Scuola Italiana Pizzaioli" description="Rede de parceiros oficiais da Scuola Italiana Pizzaioli: tecnologia de ponta e qualidade para as pizzarias.">
+  <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Parceiros' }]} />
+  <section class="wrap partners">
+    <div class="inner">
+      <h1>Parceiros</h1>
+      {
+        groups.map((g) => (
+          <section>
+            <h2>{g.label}</h2>
+            {g.items.map((p) => (
+              <article class="partner">
+                <a href={p.href} class="logo"><img src={p.img} alt="" loading="lazy" /></a>
+                <div>
+                  <p>{p.text}</p>
+                  <a class="btn" href={p.href}>Descubra mais</a>
+                </div>
+              </article>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </section>
+</Site>
+
+<style>
+  .partners { padding-bottom: 90px; }
+  h1 { font-size: 60px; margin-bottom: 40px; }
+  h2 { font-size: 36px; margin: 56px 0 28px; }
+  .partner { display: grid; grid-template-columns: 300px 1fr; gap: 48px; align-items: center; padding: 28px 0; border-top: 1px solid #e5e5e5; }
+  .logo { display: flex; justify-content: center; }
+  .logo img { max-height: 160px; width: auto; max-width: 100%; object-fit: contain; }
+  .partner p { margin-bottom: 18px; }
+  @media (max-width: 760px) { .partner { grid-template-columns: 1fr; gap: 20px; } h1 { font-size: 40px; } }
+</style>

@@ -1,0 +1,45 @@
+---
+import { footerLinks, company } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Ligações úteis</h4>
+        <ul>
+          {footerLinks.useful.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Nossos cursos</h4>
+        <ul>
+          {footerLinks.courses.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="contact">
+        <h4>Entre em contato</h4>
+        <p>
+          Sede jurídica e operacional:<br />
+          <strong>{company.name}</strong><br />
+          {company.address[0]}<br />
+          {company.address[1]}
+        </p>
+        <p>Envia um e-mail: <a href={`mailto:${company.email}`}>{company.email}</a></p>
+        <p>Telefona: <a href={company.phoneHref}>{company.phone}</a></p>
+        <div class="social">
+          {company.social.map((s) => <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>)}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom wrap">
+    <div class="inner">
+      <span>Copyright © {year} {company.name} P. IVA {company.vat}</span>
+      <span class="legal">
+        {company.legal.map((l, i) => (<>{i > 0 && ' | '}<a href={l.href}>{l.label}</a></>))}
+      </span>
+    </div>
+  </div>
+</footer>

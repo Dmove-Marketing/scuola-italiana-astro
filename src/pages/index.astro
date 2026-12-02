@@ -1,18 +1,287 @@
 ---
-// Página placeholder do template. Substitua pelo conteúdo do projeto.
-// Fluxo completo: veja CLAUDE.md.
-import Base from '../layouts/Base.astro';
+import Site from '../layouts/Site.astro';
+import NewsletterCard from '../components/NewsletterCard.astro';
+import home from '../data/home.json';
+import news from '../data/news-index.json';
+import { courseByUrl, nextTurma, fmtDate, courses, turmasOf } from '../data/courses';
+import '../styles/fa.css';
+
+const cards = home.cards.map((c) => {
+  const course = courseByUrl(c.href);
+  const next = course ? nextTurma(course) : undefined;
+  return { ...c, name: course?.name ?? '', next: next ? fmtDate(next.start) : '' };
+});
+const latest = news.slice(0, 4);
+
+// opções do filtro de cursos (envia para /cursos/ com filtro no cliente)
+const typeOptions = courses.map((c) => ({ value: c.url, label: c.name })).sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+const cityOptions = [...new Set(courses.flatMap((c) => turmasOf(c).map((t) => t.city)))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+
+const months = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const now = new Date();
+const periodOptions = [
+  { value: '30', label: 'Próximos 30 dias' },
+  { value: '60', label: 'Próximos 60 dias' },
+  { value: '90', label: 'Próximos 90 dias' },
+  ...Array.from({ length: 12 }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    return { value: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, label: `${months[d.getMonth()]} ${d.getFullYear()}` };
+  }),
+];
+
+const benefits = [
+  ['fa-book', 'O mais completo catálogo de cursos de formação para pizzaiolos'],
+  ['fa-desktop', 'A única escola com salas de aula e laboratórios dedicados à formação de pizzaiolos'],
+  ['fa-dot-circle-o', 'Técnicas e métodos de ensino de ponta para pizza, panificação e confeitaria'],
+  ['fa-graduation-cap', 'Instrutores altamente qualificados com formação certificada'],
+  ['fa-bar-chart', 'Cursos e seminários sobre gestão, comunicação, marketing'],
+  ['fa-user-circle-o', 'Cursos presenciais para valorizar a profissão de pizzaiolo'],
+  ['fa-connectdevelop', 'Rede de parceiros para garantir tecnologia de ponta e qualidade para as pizzarias'],
+  ['fa-exchange', 'Colaboração com as melhores escolas de cozinha da Itália'],
+  ['fa-life-ring', 'Suporte técnico e de gestão para empresas individuais, franquias e produções industriais'],
+  ['fa-diamond', 'Equipe de profissionais para consultoria e abertura de negócios'],
+];
+
+// logos de parceiros (sem repetição)
+const seen = new Set<string>();
+const partners = home.partners.filter((p) => p.img && !seen.has(p.img) && seen.add(p.img));
+const heroBg = home.parallaxBg[0];
+const unitsBg = home.parallaxBg[home.parallaxBg.length - 1];
 ---
 
-<Base title="Dmove — Template de Landing Page" noIndex={true}>
-  <main style="min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-family:system-ui,sans-serif;">
-    <div style="max-width:640px;">
-      <h1 style="font-size:2rem;margin-bottom:16px;">dmove-astro-template</h1>
-      <p style="opacity:.75;line-height:1.6;">
-        Clone deste modelo pronto. Para iniciar um projeto, siga o
-        <strong>CLAUDE.md</strong>: responda o onboarding, informe onde está o HTML
-        recebido do time (Claude Design) e a pasta de destino, e a implementação segue as Fases 1–7.
-      </p>
+<Site
+  title="Escola Italiana de Pizzaiolos - Scuola Italiana Pizzaioli"
+  description="Desenfornando os pizzaiolos do futuro há mais de 30 anos. Cursos de formação profissional de pizzaiolos, com unidades na Itália e no mundo todo."
+  overlay
+>
+  <!-- HERO -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline poster={heroBg} preload="auto">
+      <source src={home.heroVideo} type="video/mp4" />
+    </video>
+    <div class="hero-shade"></div>
+    <div class="hero-in">
+      <h1>Desenfornando os pizzaiolos do futuro<br />há mais de 30 anos.</h1>
+      <p>Acreditamos firmemente no valor da formação e compartilhamos diariamente nossa paixão, técnicas e conhecimentos com todos aqueles que querem fazer da pizza a sua profissão.</p>
+      <div class="hero-cta">
+        <a class="btn" href="/a-escola/sobre-nos/">Quem somos</a>
+        <a class="btn" href="/cursos/">Nossos cursos</a>
+      </div>
     </div>
-  </main>
-</Base>
+  </section>
+
+  <!-- FAIXA DE BANNERS -->
+  <section class="banners" aria-label="Parceiros">
+    <div class="banners-track">
+      {[...home.banners, ...home.banners].map((b) => (
+        <a href={b.href} target="_blank" rel="noopener noreferrer"><img src={b.img} alt={b.alt} height="90" loading="lazy" /></a>
+      ))}
+    </div>
+  </section>
+
+  <!-- NOSSOS CURSOS -->
+  <section class="courses wrap">
+    <div class="inner">
+      <h2 class="hl center">Nossos cursos</h2>
+      <p class="sub">O pizzaiolo do futuro deve ser um grande <strong>especialista</strong> de massas, <strong>gastrônomo</strong> na escolha das matérias-primas e <strong>gerente</strong> na gestão e valorização do seu negócio</p>
+
+      <h3 class="hl pink center">Encontre um curso</h3>
+      <form class="finder" action="/cursos/" method="get">
+        <label><span class="sr">Local</span>
+          <select name="local"><option value="">LOCAL</option>{cityOptions.map((c) => <option value={c}>{c}</option>)}</select>
+        </label>
+        <label><span class="sr">Tipo de curso</span>
+          <select name="tipo"><option value="">TIPO DE CURSO</option>{typeOptions.map((o) => <option value={o.value}>{o.label}</option>)}</select>
+        </label>
+        <label><span class="sr">Período</span>
+          <select name="periodo"><option value="">PERÍODO</option>{periodOptions.map((o) => <option value={o.value}>{o.label}</option>)}</select>
+        </label>
+        <button type="submit" class="btn">Pesquisar</button>
+      </form>
+
+      <h3 class="center featured">Cursos em destaque</h3>
+      <div class="cards">
+        {cards.map((c) => (
+          <article class="card">
+            <a href={c.href} class="card-img"><img src={c.img} alt={c.name} width="600" height="450" loading="lazy" /></a>
+            <div class="card-body">
+              {c.next && <p class="date">Próxima data: {c.next}</p>}
+              <h4>{c.name}</h4>
+              <a class="btn" href={c.href}>Detalhes e datas</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIDADES -->
+  <section class="units" style={`background-image:url('${unitsBg}')`}>
+    <div class="units-shade"></div>
+    <div class="units-in">
+      <h2>Temos unidades na Itália e no mundo todo</h2>
+      <a class="btn" href="/localizacoes/as-nossas-localizacoes/">Encontre o local mais próximo</a>
+    </div>
+  </section>
+
+  <!-- POR QUE ESCOLHER -->
+  <section class="why wrap">
+    <div class="inner">
+      <h2 class="hl center">Por que escolher a Scuola Italiana Pizzaioli</h2>
+      <ul class="why-grid">
+        {benefits.map(([icon, text]) => (
+          <li><i class={`fa ${icon}`} aria-hidden="true"></i><p>{text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- NOTÍCIAS + NEWSLETTER -->
+  <section class="news wrap">
+    <div class="inner news-grid">
+      <div>
+        <h2 class="hl">Notícias</h2>
+        <div class="news-list">
+          {latest.map((n) => (
+            <article>
+              <h3><a href={n.url}>{n.title}</a></h3>
+              <p>{n.excerpt}</p>
+              <a class="more" href={n.url}>Leia mais <span aria-hidden="true">→</span></a>
+            </article>
+          ))}
+        </div>
+        <a class="btn dark" href="/category/sem-categoria/">Todas as notícias</a>
+      </div>
+      <NewsletterCard />
+    </div>
+  </section>
+
+  <!-- PARCEIROS -->
+  <section class="partners wrap">
+    <div class="inner">
+      <h3 class="center">Parceiros oficiais</h3>
+      <ul class="partner-grid">
+        {partners.map((p, i) => (
+          <li>
+            <img src={p.img} alt={p.alt || 'Parceiro oficial'} loading="lazy" />
+            {i === 0 && <span class="cap">PRINCIPAIS PARCEIROS</span>}
+            {i === partners.length - 1 && <span class="cap">PARCEIRO TÉCNICO</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ISO -->
+  <section class="iso wrap">
+    <div class="inner">
+      <h3 class="center">A Scuola Italiana Pizzaioli tem a certificação ISO9001</h3>
+      <div class="iso-logos">
+        {home.iso.map((i) => (
+          <a href="/a-escola/certificacoes/"><img src={i.img} alt="Certificação SGS" loading="lazy" /></a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Site>
+
+<style>
+  /* hero */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; color: #fff; overflow: hidden; background: #111; }
+  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-shade { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }
+  .hero-in { position: relative; text-align: center; max-width: 900px; padding: 200px 24px 80px; }
+  .hero h1 { color: #fff; font-size: 74px; font-weight: 700; line-height: 1.1; margin-bottom: 28px; }
+  .hero p { color: #fff; font-size: 15px; max-width: 520px; margin: 0 auto 28px; line-height: 1.6; }
+  .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* banners */
+  .banners { overflow: hidden; background: #fff; padding: 22px 0; }
+  .banners-track { display: flex; gap: 40px; width: max-content; animation: marquee 60s linear infinite; }
+  .banners-track:hover { animation-play-state: paused; }
+  .banners-track img { height: 90px; width: auto; max-width: none; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .banners-track { animation: none; } }
+
+  /* títulos com marca-texto amarela */
+  .center { text-align: center; }
+  .hl { position: relative; display: block; width: fit-content; }
+  .hl.center { margin-left: auto; margin-right: auto; }
+  .hl::after { content: ''; display: block; height: 5px; width: 62%; background: #ffed00; margin-top: 4px; border-radius: 3px; transform: rotate(-1.2deg); }
+  .hl.center::after { width: 18%; margin-left: 0; }
+  .hl.pink::after { background: #f6b8b8; width: 100%; }
+  h2.hl { font-size: 50px; }
+
+  /* cursos */
+  .courses { padding-top: 90px; padding-bottom: 90px; }
+  .courses .sub { text-align: center; max-width: 520px; margin: 28px auto 54px; font-size: 15px; }
+  .courses h3 { font-size: 26px; margin-bottom: 22px; }
+  .finder { display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 80px; }
+  .finder select { width: 237px; height: 44px; padding: 0 12px; border: 2px solid #999; background: #fff; font: inherit; font-size: 14px; color: #888; text-transform: uppercase; border-radius: 4px; }
+  .finder .btn { background: #f0a0a0; }
+  .finder .btn:hover { background: var(--color-primary); opacity: 1; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .featured { margin-bottom: 36px; font-size: 26px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .card { background: #fff; border-radius: 28px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); overflow: hidden; display: flex; flex-direction: column; }
+  .card-img img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card-body { padding: 18px 24px 30px; text-align: center; display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .card .date { font-size: 13px; color: #888; margin-bottom: 14px; }
+  .card h4 { font-size: 21px; line-height: 1.25; margin-bottom: 22px; flex: 1; }
+
+  /* unidades */
+  .units { position: relative; min-height: 587px; background-size: cover; background-position: center; background-attachment: fixed; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+  .units-shade { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); }
+  .units-in { position: relative; max-width: 760px; padding: 40px 24px; }
+  .units h2 { color: #fff; font-size: 50px; margin-bottom: 36px; }
+
+  /* por que */
+  .why { background: #ededed; padding-top: 80px; padding-bottom: 90px; }
+  .why h2 { margin-bottom: 54px; }
+  .why-grid { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 56px 40px; padding: 0; margin: 0; }
+  .why-grid li { text-align: center; }
+  .why-grid .fa { font-size: 64px; line-height: 64px; display: block; margin-bottom: 22px; color: #000; }
+  .why-grid p { text-align: left; font-size: 15px; margin: 0; }
+
+  /* notícias */
+  .news { padding-top: 90px; padding-bottom: 70px; }
+  .news-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; align-items: start; }
+  .news h2 { margin-bottom: 60px; }
+  .news-list { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 44px; margin-bottom: 44px; }
+  .news-list h3 { font-size: 30px; line-height: 1.15; margin-bottom: 14px; }
+  .news-list h3 a { color: #000; }
+  .news-list h3 a:hover { color: var(--color-primary); }
+  .news-list p { font-size: 15px; color: #555; margin-bottom: 14px; }
+  .more { color: var(--color-primary); font-size: 13px; font-weight: 700; text-transform: uppercase; }
+  .btn.dark { background: #1a1a1a; }
+
+  /* parceiros */
+  .partners { padding-top: 40px; padding-bottom: 70px; }
+  .partners h3 { font-size: 30px; margin-bottom: 40px; }
+  .partner-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 36px 28px; align-items: center; }
+  .partner-grid li { text-align: center; }
+  .partner-grid img { margin: 0 auto; max-height: 140px; width: auto; max-width: 100%; object-fit: contain; }
+  .cap { display: block; font-size: 14px; margin-top: 10px; }
+
+  /* iso */
+  .iso { background: #ededed; padding-top: 70px; padding-bottom: 70px; }
+  .iso h3 { font-size: 28px; font-weight: 400; margin-bottom: 36px; }
+  .iso-logos { display: flex; gap: 120px; justify-content: center; align-items: center; flex-wrap: wrap; }
+
+  @media (max-width: 1100px) {
+    .hero h1 { font-size: 48px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .news-grid { grid-template-columns: 1fr; }
+    .partner-grid { grid-template-columns: repeat(3, 1fr); }
+    .units { background-attachment: scroll; }
+    .units h2 { font-size: 36px; }
+    h2.hl { font-size: 38px; }
+  }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 36px; }
+    .cards, .news-list { grid-template-columns: 1fr; }
+    .finder select { width: 100%; }
+    .partner-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
